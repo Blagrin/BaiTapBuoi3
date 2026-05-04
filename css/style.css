@@ -1,0 +1,269 @@
+/* Bài 1: Combinators */
+
+/* 1.Tất cả link trong menu điều hướng (kể cả submenu) có màu #1d4ed8 */
+
+.main-nav a {
+  color: #1d4ed8;
+}
+
+/* 2. Chỉ các mục menu cấp 1 (không tính submenu) có nền #f1f5f9 */
+
+.main-nav > ul > li > a {
+  background-color: #f1f5f9;
+}
+
+/* 3. Đoạn văn đầu tiên ngay sau mỗi tiêu đề h2 trong nội dung bài viết có màu #64748b */
+
+.post-content h2 + p {
+  color: #64748b;
+}
+
+/* 4. Tất cả đoạn văn nằm sau tiêu đề h2 (không cần liền kề) có màu #0f172a */
+
+.post-content h2 ~ p {
+  color: #0f172a;
+}
+
+/* 5. Link tác giả trong phần thông tin bài viết có màu #f97316 */
+
+.post-meta .author a {
+  color: #f97316;
+}
+
+/* Bài 2: CSS Nesting */
+
+/* 1. Bài viết có nền white */
+
+.post {
+  background-color: white;
+}
+
+/* 2. Tiêu đề bài viết có màu #0f172a */
+
+.post h1 {
+  color: #0f172a;
+} 
+
+/* 3. Khi di chuột vào bài viết, bài viết có nền #f8fafc */
+
+.post:hover {
+  background-color: #f8fafc;
+}
+
+/* 4. Bài viết nổi bật (có class featured) có nền #fefce8 */
+
+.post.featured {
+  background-color: #fefce8;
+}
+
+/* 5. Khi di chuột vào bài viết, tiêu đề đổi màu #2563eb */
+
+.post:hover h1 {
+  color: #2563eb;
+}
+
+/* Bài 3: Interactive Pseudo-classes */
+
+/* Link trong nội dung bài viết: */
+
+/* Chưa truy cập: màu #2563eb */
+
+.post-content a:link {
+  color: #2563eb;
+}
+
+/* Đã truy cập: màu #9333ea */
+
+.post-content a:visited {
+  color: #9333ea;
+}
+
+/* Khi di chuột: màu #1e40af */
+
+.post-content a:hover {
+  color: #1e40af;
+}
+
+/* Khi đang nhấn: màu #1e3a8a */
+
+.post-content a:active {
+  color: #1e3a8a;
+}
+
+/* 2. Các nút bấm: */
+
+/* Nút chính có nền #2563eb, chữ white */
+
+.btn-primary {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* Khi di chuột vào nút: nền #3b82f6 */
+
+.btn-primary:hover {
+  background-color: #3b82f6;
+}
+
+/* Khi nhấn nút: nền #1d4ed8 */
+
+.btn-primary:active {
+  background-color: #1d4ed8;
+}
+
+/* Nút bị vô hiệu hóa: nền #94a3b8, chữ #cbd5e1 */
+
+.btn-primary:disabled {
+  background-color: #94a3b8;
+  color: #cbd5e1;
+}
+
+/* 3. Ô nhập liệu khi được focus có nền #eff6ff */
+
+input:focus {
+  background-color: #eff6ff;
+}
+
+/* Bài 4: Structural Pseudo-classes */
+
+/* 1. Trong bảng so sánh: */
+
+/* Các hàng lẻ có nền #f8fafc */
+
+.comparison-table tr:nth-child(odd) {
+  background-color: #f8fafc;
+}
+
+/* Các hàng chẵn có nền white */
+
+.comparison-table tr:nth-child(even) {
+  background-color: white;
+}
+
+/* Hàng đầu tiên (tiêu đề bảng) có nền #0f172a, chữ white */
+
+.comparison-table tr:first-child {
+  background-color: #0f172a;
+  color: white;
+}
+
+/* Hàng cuối cùng có nền #dbeafe */
+
+.comparison-table tr:last-child {
+  background-color: #dbeafe;
+}
+
+/* 2. Trong danh sách các bước: */
+
+/* Bước đầu tiên có màu #16a34a */
+
+.steps li:first-child {
+  color: #16a34a;
+}
+
+/* Bước cuối cùng có màu #dc2626 */
+
+.steps li:last-child {
+  color: #dc2626;
+}
+
+/* Bước thứ 3 có nền #fef3c7  */
+
+.steps li:nth-child(3) {
+  background-color: #fef3c7;
+}
+
+/* 3. Các widget trong sidebar (trừ widget cuối) có nền white */
+
+.sidebar .widget:not(:last-child) {
+  background-color: white;
+}
+
+/* Bài 5: Pseudo-elements */
+
+/* 1.Đoạn văn mở đầu: */
+
+/* Dòng đầu tiên có màu #0f172a */
+
+.post-content p::first-line {
+  color: #0f172a;
+}
+
+/* Chữ cái đầu tiên có màu #2563eb */
+
+.post-content p::first-letter {
+  color: #2563eb;
+}
+
+/* 2. Khối trích dẫn thêm dấu ngoặc kép " màu #cbd5e1 ở đầu (dùng ::before với content) */
+
+blockquote::before {
+  content: '"';
+  color: #cbd5e1;
+  font-size: 2em;
+  vertical-align: top;
+}
+
+/* 3. Danh sách các bước có ký hiệu đầu dòng màu #2563eb (dùng ::marker) */
+
+.steps li::marker {
+  color: #2563eb;
+}
+
+/* Khi bôi đen text, nền chuyển sang #bfdbfe, chữ #0f172a (dùng ::selection) */
+
+::selection {
+  background-color: #bfdbfe;
+  color: #0f172a;
+}
+
+/* 5. Badge thêm chấm tròn màu #ef4444 ở đầu (dùng ::before với content: "") */
+
+.badge::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* Bài 6: Attribute Selectors */
+
+/* 1. Ô nhập bắt buộc (required) có nền #fffbeb */
+
+input[required] {
+  background-color: #fffbeb;
+}
+
+/* Link bắt đầu bằng "https://" có màu #2563eb */
+
+a[href^="https://"] {
+  color: #2563eb;
+}
+
+/* Link tải file PDF có màu #ea580c */
+
+a[href$=".pdf"] {
+  color: #ea580c;
+}
+
+/* Nút có class chứa từ "btn" có nền #e2e8f0 */
+
+button[class*="btn"] {
+  background-color: #e2e8f0;
+}
+
+/* Phần tử có thuộc tính lang bắt đầu bằng "vi" có màu #0f172a */
+
+[lang^="vi"] {
+  color: #0f172a;
+}
+
+/* 6. Hàng trong bảng có độ ưu tiên cao (data-priority="high") có nền #fee2e2 */
+
+tr[data-priority="high"] {
+  background-color: #fee2e2;
+}
+
